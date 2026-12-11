@@ -1,0 +1,12 @@
+/android-build/private-signing/
+*.jks
+*.keystore
+*.pem
+__pycache__/
+*.pyc
+.venv/
+/android-build/launcher.png
+/android-build/page-from-apk.html
+/android-build/signed-data.bin
+/android-build/signature.bin
+/RazaPoints-*.apk

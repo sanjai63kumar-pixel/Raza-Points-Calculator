@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#15262c">
+<meta name="description" content="Calculate para athletics Raza points and target performances using the 2025–2026 World Para Athletics track and field tables.">
+<title>Raza Points Calculator · RazaLab</title>
+<link rel="icon" href="assets/raza.svg"><link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" aria-hidden="true" class="symbols">
+<symbol id="book" viewBox="0 0 24 24"><path d="M3 5c3-1 6-1 9 1 3-2 6-2 9-1v14c-3-1-6-1-9 1-3-2-6-2-9-1zM12 6v14"/></symbol>
+<symbol id="calc" viewBox="0 0 24 24"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8v3H8zM8 13h2m4 0h2m-8 4h2m4 0h2"/></symbol>
+<symbol id="target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="m12 12 8-8m-3 0h3v3"/></symbol>
+<symbol id="icon-track" viewBox="0 0 24 24"><path d="m6 10 6-5a6 6 0 0 1 8 9l-6 5a6 6 0 0 1-8-9Zm2 2 6-5a3 3 0 0 1 4 5l-6 5a3 3 0 0 1-4-5Z"/></symbol>
+<symbol id="icon-field" viewBox="0 0 24 24"><path d="M4 20h16M7 20V4m0 1c4-3 6 3 11 0v8c-5 3-7-3-11 0"/></symbol>
+<symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18"/></symbol>
+<symbol id="award" viewBox="0 0 24 24"><path d="m8 13-2 8 5-3 3 2 1-7"/><circle cx="12" cy="8" r="6"/><circle cx="12" cy="8" r="2.8"/></symbol>
+<symbol id="icon-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 7V4H4v12h3"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-11v1"/></symbol>
+<symbol id="list" viewBox="0 0 24 24"><path d="M4 6h4m4 0h8M4 12h10m4 0h2M4 18h3m4 0h9"/><circle cx="10" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="9" cy="18" r="2"/></symbol>
+</svg>
+<header class="topbar"><div class="wrap nav">
+<a href="./" class="brand" aria-label="RazaLab home"><img src="assets/raza.svg" alt="">Raza<span>Lab</span></a>
+<nav class="division-nav" aria-label="Scoring division">
+<a href="#senior" id="senior-link" aria-current="page">Senior</a>
+<a href="#junior" id="junior-link">Junior</a>
+</nav>
+<button class="guide-link" id="guide-open"><svg><use href="#book"/></svg><span>Scoring guide</span></button>
+</div></header>
+<main class="wrap">
+<section class="hero" aria-labelledby="title">
+<div class="hero-art"></div>
+<div class="hero-content"><div class="eyebrow hero-eyebrow"><span class="dash"></span> Para athletics</div>
+<h1 id="title">Raza Points Calculator</h1>
+<p id="division-intro">Convert a track or field performance into points, or find the mark you need for your next target.</p>
+</div></section>
+<div class="modebar"><div class="mode-group" role="group" aria-label="Calculation mode">
+<button class="mode active" id="score-mode" type="button" aria-pressed="true"><svg><use href="#calc"/></svg>Calculate points</button>
+<button class="mode" id="target-mode" type="button" aria-pressed="false"><svg><use href="#target"/></svg>Find target mark</button>
+</div><div class="edition"><svg><use href="#calendar"/></svg>2025–2026 edition</div></div>
+<div class="panels">
+<section class="form-card card" aria-labelledby="form-title">
+<div class="form-heading"><h2 id="form-title"><span class="section-icon"><svg><use href="#list"/></svg></span>Performance details</h2></div>
+<form id="calculator" novalidate><div class="fields">
+<div><span class="field-label" id="discipline-label">Discipline</span>
+<div class="segmented" role="group" aria-labelledby="discipline-label">
+<button type="button" class="selected" id="field" aria-pressed="true"><svg><use href="#icon-field"/></svg>Field</button><button type="button" id="track" aria-pressed="false"><svg><use href="#icon-track"/></svg>Track</button></div></div>
+<div><label for="category">Competition category</label><div class="select"><select id="category"><option>Men</option><option>Women</option></select></div></div>
+<div><label for="event">Event</label><div class="select"><select id="event"></select></div></div>
+<div><label for="sport-class">Sport class</label><div class="select"><select id="sport-class"></select></div></div>
+<div class="entry"><label for="mark" id="mark-label">Distance</label><div class="input-shell"><input id="mark" inputmode="decimal" autocomplete="off" value="12.50" aria-describedby="input-hint error"><span id="input-unit">m</span></div>
+<div id="input-hint" class="hint">Enter your measured throw or jump in metres.</div>
+<div id="error" class="error" aria-live="polite"></div></div>
+</div><button class="primary" type="submit"><svg><use id="submit-icon" href="#calc"/></svg><span id="action-label">Calculate points</span></button></form>
+</section>
+<section class="result-card card" aria-label="Calculation result">
+<div class="score-top"><div class="score-title"><div class="eyebrow"><svg><use href="#award"/></svg>Scorecard</div><span id="status">Example</span></div>
+<div class="score-display" role="status" aria-live="polite" aria-atomic="true"><strong id="score">—</strong><span id="score-unit">pts</span></div>
+<div id="score-caption">Raza points</div>
+<div class="scale-wrap" id="scale"><div class="scale-line"><div id="scale-fill"></div><span id="scale-marker"></span></div><div class="scale-labels"><span>0</span><span>600</span><span>1,200</span></div></div>
+</div>
+<div class="score-body"><div class="summary-head"><h3>Result details</h3><button id="copy" aria-label="Copy result"><svg><use href="#icon-copy"/></svg><span id="copy-label">Copy</span></button></div>
+<dl><div><dt>Event</dt><dd id="detail-event"></dd></div><div><dt>Category &amp; class</dt><dd id="detail-class"></dd></div><div><dt id="detail-mark-label">Performance</dt><dd id="detail-mark"></dd></div></dl>
+</div></section>
+</div>
+<footer><span><svg><use href="#book"/></svg>Scoring data from World Para Athletics</span><span>Track &amp; field <i></i> 2025–2026</span></footer>
+</main>
+<dialog id="guide" aria-labelledby="guide-title"><div class="dialog-head"><div><div class="eyebrow">2025–2026 edition</div><h2 id="guide-title">Scoring guide</h2></div><button id="guide-close" aria-label="Close guide"><svg><use href="#close"/></svg></button></div>
+<h3>Calculate your points</h3><p>Choose your discipline, competition category, event and sport class. Enter a field distance in metres, or a track time in seconds or minutes and seconds. For example, 75.40 and 1:15.40 represent the same track time.</p>
+<h3>Find a target mark</h3><p>Enter a whole-number target from 1 to 1,199 points. A field result is the minimum distance required. A track result is the maximum time allowed to reach that score.</p>
+<h3>Senior and Junior scoring</h3><p>Choose Senior or Junior at the top of the calculator. Junior uses the 2025–2026 World Para Athletics Youth track and field workbooks. The youth tables adjust the track coefficient by a factor of 1.16 and divide the field coefficient by 0.88. Youth throwing scores assume senior-weight implements.</p>
+<h3>How rounding works</h3><p>World Para Athletics uses a different set of scoring coefficients for each event, category and class combination. Scores round down to whole points. Target distances round up to the next centimetre and target times round down to the hundredth of a second.</p>
+<div class="guide-source"><svg><use href="#info"/></svg><p>Based on the supplied 2025–2026 World Para Athletics track and field calculators and Raza point score tables. The class menu includes the combinations available for the selected event and category, including grouped classes.</p></div>
+<details class="source-notes"><summary>Table differences</summary><p>In the senior track workbook, the men’s T35 1500 m calculator row references T37. This app uses the T35 parameters, which the youth workbook also uses. For women’s triple jump, both parameter sheets label the coefficients T46, and the youth calculator displays T21 for that row. The app lists the group as T45–47, as shown in the field scoring PDF.</p></details>
+</dialog>
+<script type="module" src="app.js"></script></body></html>
